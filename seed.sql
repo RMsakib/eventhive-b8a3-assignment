@@ -1,5 +1,6 @@
 -- EventHive sample data from the assignment's published QUERY.md.
 -- Run schema.sql first in an empty database.
+-- Event 104's ticket price changes from 300.00 to 350.00 after booking 7.
 BEGIN;
 SET LOCAL TIME ZONE 'Asia/Dhaka';
 
@@ -19,11 +20,12 @@ VALUES
   (101, 'SQL Bootcamp', 'Practice joins and grouping.', 'tech', '2027-02-12 10:00:00+06', 'Dhaka', 12, 12, 500.00, 1),
   (102, 'Acoustic Night', 'Live acoustic music.', 'music', '2027-02-08 18:00:00+06', 'Dhaka', 10, 10, 800.00, 2),
   (103, 'Git Workshop', 'Learn Git with a team.', 'tech', '2027-02-01 09:00:00+06', 'Online', 20, 20, 0.00, 1),
-  (104, 'SQL Bootcamp', 'Explore relational databases.', 'tech', '2027-02-20 10:00:00+06', 'Chattogram', 6, 6, 350.00, 2),
+  (104, 'SQL Bootcamp', 'Explore relational databases.', 'tech', '2027-02-20 10:00:00+06', 'Chattogram', 6, 6, 300.00, 2),
   (105, 'Design Lab', 'Build a design system.', 'workshop', '2027-02-18 15:00:00+06', 'Khulna', 25, 25, 350.00, 1),
   (106, 'Cloud Basics', 'Learn cloud fundamentals.', 'tech', '2027-01-31 14:00:00+06', 'Online', 15, 15, 250.00, 2),
   (107, 'Photo Walk', 'Practice outdoor photography.', 'workshop', '2027-02-14 08:00:00+06', 'Sylhet', 10, 10, 600.00, 2);
 
+-- Bookings 1–7 are entered at the prices in effect at that time.
 INSERT INTO bookings (id, event_id, attendee_id, tickets_booked, total_price, status)
 OVERRIDING SYSTEM VALUE
 VALUES
@@ -31,17 +33,28 @@ VALUES
   (2, 102, 4, 4, 3200.00, 'confirmed'),
   (3, 101, 2, 1, 500.00, 'confirmed'),
   (4, 104, 3, 1, 300.00, 'confirmed'),
-  (5, 102, 3, 1, 800.00, 'cancelled'),
+  (5, 102, 3, 1, 800.00, 'confirmed'),
   (6, 101, 5, 3, 1500.00, 'confirmed'),
-  (7, 104, 4, 2, 600.00, 'confirmed'),
+  (7, 104, 4, 2, 600.00, 'confirmed');
+
+-- The event price changes after booking 7; earlier booking totals stay unchanged.
+UPDATE events SET price = 350.00 WHERE id = 104;
+
+-- Later bookings use the new Event 104 price. All are first inserted as confirmed.
+INSERT INTO bookings (id, event_id, attendee_id, tickets_booked, total_price, status)
+OVERRIDING SYSTEM VALUE
+VALUES
   (8, 102, 1, 1, 800.00, 'confirmed'),
   (9, 104, 5, 1, 350.00, 'confirmed'),
-  (10, 106, 4, 2, 500.00, 'cancelled'),
+  (10, 106, 4, 2, 500.00, 'confirmed'),
   (11, 104, 3, 2, 700.00, 'confirmed'),
-  (12, 101, 4, 2, 1000.00, 'cancelled'),
+  (12, 101, 4, 2, 1000.00, 'confirmed'),
   (13, 107, 3, 2, 1200.00, 'confirmed'),
   (14, 107, 5, 2, 1200.00, 'confirmed'),
   (15, 107, 1, 1, 600.00, 'confirmed');
+
+-- Cancellation is a status transition, so its seats are released by the trigger.
+UPDATE bookings SET status = 'cancelled' WHERE id IN (5, 10, 12);
 
 -- Restore identity sequences so later inserted rows continue after the sample IDs.
 SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users));
@@ -50,6 +63,5 @@ SELECT setval(pg_get_serial_sequence('bookings', 'id'), (SELECT MAX(id) FROM boo
 
 COMMIT;
 
--- The seat trigger reduces availability only for confirmed bookings.
 -- Expected availability after this seed: 101=6, 102=5, 103=20,
 -- 104=0, 105=25, 106=15, 107=5.

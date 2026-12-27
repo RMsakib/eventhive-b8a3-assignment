@@ -98,6 +98,10 @@ DECLARE
     attendee_role TEXT;
 BEGIN
     IF TG_OP = 'INSERT' THEN
+        IF NEW.status <> 'confirmed' THEN
+            RAISE EXCEPTION 'New booking must start as confirmed';
+        END IF;
+
         SELECT e.organizer_id, e.price, e.available_seats
           INTO event_owner_id, event_price, seats_available
           FROM events e WHERE e.id = NEW.event_id FOR UPDATE;
