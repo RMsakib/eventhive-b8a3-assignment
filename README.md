@@ -56,6 +56,6 @@ Add the public or unlisted video URL after recording all four answers. Keep your
 
 ## Submission links
 
-- GitHub repository: _Use this repository's public URL._
+- GitHub repository: [EventHive B8A3 assignment](https://github.com/RMsakib/eventhive-b8a3-assignment)
 - ERD: [DrawSQL EventHive diagram](https://drawsql.app/draw?t=41e7bbb6-5e9d-4de0-9131-f9dd0cbcf105&view=1)
 - Viva video: _Add the shareable video URL after recording._
