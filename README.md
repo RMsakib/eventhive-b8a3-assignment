@@ -2,7 +2,6 @@
 
 **Batch 8 · Assignment 3 · PostgreSQL**
 
-[Sample data and expected results](https://github.com/Apollo-Level2-Web-Dev/B8A3/blob/main/QUERY.md) · [Submission guide](https://github.com/Apollo-Level2-Web-Dev/B8A3/blob/main/SUBMISSION-GUIDE.md)
 
 ## Project overview
 
@@ -134,4 +133,4 @@ EventHive models event ownership and attendance separately. The booking table co
 
 - GitHub repository: [EventHive B8A3 assignment](https://github.com/RMsakib/eventhive-b8a3-assignment)
 - ERD: [DrawSQL EventHive diagram](https://drawsql.app/draw?t=091b501f-e067-4838-9fbb-c23a19922a87&view=1)
-- Viva video: _Add the shareable video URL after recording._
+- Viva video: [Google Drive folder with Q1–Q4 answers](https://drive.google.com/drive/folders/1QieiUYtfLUuJ7WnuiRBih-7uzeW1O1W4?usp=sharing)
