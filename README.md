@@ -124,7 +124,7 @@ In an empty PostgreSQL database, run `schema.sql`, then `seed.sql`, then the sta
 
 ## Viva video
 
-Add the shareable video link after recording all four answers. Keep your face visible, do not share your screen, say the question number, and keep each answer between 2 and 4 minutes. See [`viva-prep.md`](viva-prep.md) for practice notes, then explain the concepts in your own words.
+The four separate viva answer videos are in this [public Google Drive folder](https://drive.google.com/drive/folders/1QieiUYtfLUuJ7WnuiRBih-7uzeW1O1W4?usp=sharing). Each video is 2 minutes 37 seconds. Keep your face visible, do not share your screen, and say the question number before each answer. See [`viva-prep.md`](viva-prep.md) for practice notes, then explain the concepts in your own words.
 
 ## Conclusion
 
